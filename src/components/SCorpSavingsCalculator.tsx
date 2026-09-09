@@ -474,7 +474,7 @@ export default function SCorpSavingsCalculator() {
                 </h4>
                 <p className="text-sm text-green-700">
                   As an S-Corp, you only pay FICA taxes (15.3%) on your {formatCurrency(result.reasonableSalary)} salary—not on 
-                  the {formatCurrency(result.distributions)} in distributions. As a sole proprietor, you'd pay 15.3% 
+                  the {formatCurrency(result.distributions)} in distributions. As a sole proprietor, you&apos;d pay 15.3% 
                   self-employment tax on almost all of your {formatCurrency(netBusinessIncome)} net income.
                 </p>
               </div>

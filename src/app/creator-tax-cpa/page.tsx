@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CreatorTaxFAQ, CreatorCalendlyEmbed } from "@/components";
-import { CALENDLY_URLS, SITE_URL } from "@/lib/site";
+import { CALENDLY_URLS, DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/site";
 
 /* ===========================================
    CREATOR LANDING PAGE  /creator-tax-cpa
@@ -18,8 +18,7 @@ const CALENDLY_URL = CALENDLY_URLS.creator;
 
 const PAGE_TITLE = "Content Creator CPA & Tax Planning | Nader Accountancy";
 const PAGE_DESCRIPTION =
-  "CPA tax planning, bookkeeping, quarterly estimates, and S-corp guidance for content creators and influencers. Direct access to Ben Nader, CPA. Book a free 30-minute call.";
-const OG_IMAGE = "/images/ben-headshot-v2.jpg";
+  "CPA tax planning, bookkeeping, quarterly estimates, and S-corp guidance for content creators and influencers. Direct access to Ben Nader, CPA. Book a free 15-minute call.";
 
 export const metadata: Metadata = {
   // Absolute title so the layout template does not append the brand a second time.
@@ -32,20 +31,13 @@ export const metadata: Metadata = {
     siteName: "Nader Accountancy",
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    images: [
-      {
-        url: OG_IMAGE,
-        width: 1200,
-        height: 630,
-        alt: "Ben Nader, CPA. Nader Accountancy.",
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    images: [OG_IMAGE],
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
@@ -226,7 +218,7 @@ const processSteps: ReadonlyArray<{
   {
     number: "1",
     title: "Book a Free Call",
-    body: "A 30 minute call to talk through your income, entity, and current setup. No prep needed.",
+    body: "A 15 minute call to talk through your income, entity, and current setup. No prep needed.",
   },
   {
     number: "2",
@@ -447,7 +439,7 @@ export default function CreatorTaxCpaLanding() {
                   </svg>
                 </a>
                 <p className="text-xs sm:text-sm text-gray-400 max-w-md mx-auto">
-                  30 minutes. I will review your current setup, flag what is
+                  15 minutes. I will review your current setup, flag what is
                   costing you money, and tell you what I would do. No prep
                   needed. No pressure.
                 </p>
@@ -884,7 +876,7 @@ export default function CreatorTaxCpaLanding() {
               the same. Book a free call. We will figure out if we are a fit.
             </p>
             <p className="mt-3 text-xs sm:text-sm text-gray-500 leading-relaxed">
-              30 minutes. No sales pressure. You will leave the call with a
+              15 minutes. No sales pressure. You will leave the call with a
               clearer picture of where you stand, even if we do not work
               together.
             </p>

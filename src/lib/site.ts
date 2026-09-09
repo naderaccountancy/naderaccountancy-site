@@ -20,6 +20,12 @@ export const SITE_NAME = "Nader Accountancy";
 
 export const CONTACT_EMAIL = "ben@naderaccountancy.com";
 
+/** Business phone as shown on the Google Business Profile. */
+export const PHONE_DISPLAY = "(310) 879-3663";
+/** E.164 form for tel: links and structured data. */
+export const PHONE_E164 = "+13108793663";
+export const PHONE_TEL_HREF = `tel:${PHONE_E164}`;
+
 export const OFFICE_ADDRESS = {
   streetAddress: "2800 Skypark Drive",
   addressLocality: "Torrance",
@@ -65,8 +71,8 @@ export const DEFAULT_OG_IMAGE = {
 
 /**
  * AccountingService entity for the practice. Every field here is backed by
- * visible site content. Phone, hours, ratings, and reviews are intentionally
- * omitted until they are supplied and displayed on the site.
+ * visible site content. Hours, ratings, and reviews are intentionally omitted
+ * until they are supplied and displayed on the site.
  */
 export function buildAccountingServiceJsonLd(description: string) {
   return {
@@ -76,6 +82,7 @@ export function buildAccountingServiceJsonLd(description: string) {
     name: SITE_NAME,
     url: SITE_URL,
     email: CONTACT_EMAIL,
+    telephone: PHONE_E164,
     image: `${SITE_URL}/images/ben-headshot-v2.jpg`,
     logo: `${SITE_URL}/apple-touch-icon.png`,
     description,

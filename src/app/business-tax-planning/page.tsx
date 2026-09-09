@@ -21,7 +21,7 @@ import {
 
 const PAGE_PATH = "/business-tax-planning";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
-const PAGE_TITLE = "Business Tax Planning for Business Owners | Nader Accountancy";
+const PAGE_TITLE = "Business Tax Planning & S-Corp Advisory | Nader Accountancy";
 const PAGE_DESCRIPTION =
   "Year-round tax planning for business owners from a Torrance, CA CPA: bookkeeping review, quarterly projections, estimated payments, and coordinated returns.";
 

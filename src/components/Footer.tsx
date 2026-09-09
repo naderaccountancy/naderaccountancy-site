@@ -6,6 +6,8 @@ import {
   CONTACT_EMAIL,
   DIRECTIONS_URL,
   OFFICE_ADDRESS,
+  PHONE_DISPLAY,
+  PHONE_TEL_HREF,
   SITE_NAME,
 } from "@/lib/site";
 
@@ -25,6 +27,25 @@ const FOOTER_CONFIG = {
 };
 
 const MINIMAL_FOOTER_ROUTES = new Set<string>(["/creator-tax-cpa"]);
+
+function PhoneIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+      />
+    </svg>
+  );
+}
 
 function LocationIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
@@ -127,6 +148,13 @@ export default function Footer() {
                   />
                 </svg>
                 {FOOTER_CONFIG.email}
+              </a>
+              <a
+                href={PHONE_TEL_HREF}
+                className="text-gray-300 hover:text-[var(--color-gold)] transition-colors text-sm inline-flex items-center gap-2"
+              >
+                <PhoneIcon />
+                {PHONE_DISPLAY}
               </a>
               <OfficeAddress
                 align="left"
@@ -293,6 +321,15 @@ export default function Footer() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
                   {FOOTER_CONFIG.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={PHONE_TEL_HREF}
+                  className="text-gray-400 hover:text-[var(--color-gold)] transition-colors text-sm inline-flex items-center gap-2 md:justify-end"
+                >
+                  <PhoneIcon />
+                  {PHONE_DISPLAY}
                 </a>
               </li>
               <li>

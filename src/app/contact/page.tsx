@@ -6,6 +6,8 @@ import {
   DEFAULT_OG_IMAGE,
   DIRECTIONS_URL,
   OFFICE_ADDRESS,
+  PHONE_DISPLAY,
+  PHONE_TEL_HREF,
   SITE_URL,
 } from "@/lib/site";
 
@@ -133,17 +135,29 @@ export default function ContactPage() {
           </div>
 
           {/* Direct Contact */}
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6 text-center">
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
             <div>
               <p className="text-gray-600 mb-2 text-sm">Prefer email?</p>
               <a
                 href={`mailto:${CONTACT_CONFIG.email}`}
-                className="inline-flex items-center gap-2 text-[var(--color-gold-dark)] hover:text-[var(--color-gold)] transition-colors font-medium"
+                className="inline-flex items-center gap-2 text-[var(--color-gold-dark)] hover:text-[var(--color-gold)] transition-colors font-medium break-all"
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
                 {CONTACT_CONFIG.email}
+              </a>
+            </div>
+            <div>
+              <p className="text-gray-600 mb-2 text-sm">Phone</p>
+              <a
+                href={PHONE_TEL_HREF}
+                className="inline-flex items-center gap-2 text-[var(--color-gold-dark)] hover:text-[var(--color-gold)] transition-colors font-medium"
+              >
+                <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                {PHONE_DISPLAY}
               </a>
             </div>
             <div>
