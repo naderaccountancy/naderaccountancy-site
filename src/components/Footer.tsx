@@ -2,21 +2,89 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import {
+  CONTACT_EMAIL,
+  DIRECTIONS_URL,
+  OFFICE_ADDRESS,
+  SITE_NAME,
+} from "@/lib/site";
 
 /* ===========================================
    FOOTER COMPONENT
    
    Renders a minimal version on dedicated landing
-   pages: branding, copyright, and disclaimer only,
+   pages: branding, contact, and disclaimer only,
    to keep the page focused on a single CTA.
+   Both variants show the Torrance office address
+   and a directions link.
    =========================================== */
 
 const FOOTER_CONFIG = {
-  name: "Nader Accountancy",
-  email: "ben@naderaccountancy.com",
+  name: SITE_NAME,
+  email: CONTACT_EMAIL,
 };
 
 const MINIMAL_FOOTER_ROUTES = new Set<string>(["/creator-tax-cpa"]);
+
+function LocationIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+      />
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+      />
+    </svg>
+  );
+}
+
+/** Office address block shared by both footer variants. */
+function OfficeAddress({
+  align = "left",
+  linkClassName,
+}: {
+  align?: "left" | "right";
+  linkClassName: string;
+}) {
+  const alignClass =
+    align === "right" ? "items-center md:items-end" : "items-center md:items-start";
+  return (
+    <address
+      className={`not-italic text-sm text-gray-400 flex flex-col ${alignClass} gap-1`}
+    >
+      <span className="inline-flex items-start gap-2">
+        <LocationIcon className="w-4 h-4 mt-0.5 flex-shrink-0" />
+        <span>
+          {OFFICE_ADDRESS.streetAddress}
+          <br />
+          {OFFICE_ADDRESS.addressLocality}, {OFFICE_ADDRESS.addressRegion}{" "}
+          {OFFICE_ADDRESS.postalCode}
+        </span>
+      </span>
+      <a
+        href={DIRECTIONS_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${linkClassName} text-xs font-medium underline underline-offset-4 decoration-[var(--color-gold)]/50`}
+      >
+        Get directions
+      </a>
+    </address>
+  );
+}
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -60,6 +128,13 @@ export default function Footer() {
                 </svg>
                 {FOOTER_CONFIG.email}
               </a>
+              <OfficeAddress
+                align="left"
+                linkClassName="text-gray-400 hover:text-[var(--color-gold)] transition-colors"
+              />
+              <p className="text-xs text-gray-500 max-w-xs">
+                Serving clients remotely across the United States.
+              </p>
             </div>
 
             {/* Right: Social icons */}
@@ -150,7 +225,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed">
-              Year-round tax planning and advisory for high-income self-employed professionals, creators, and business owners.
+              Torrance, California CPA offering year-round tax planning, bookkeeping, and tax preparation for business owners and content creators. Remote clients welcome across the United States.
             </p>
           </div>
 
@@ -166,6 +241,22 @@ export default function Footer() {
                   className="text-gray-400 hover:text-[var(--color-gold)] transition-colors text-sm"
                 >
                   Home
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/business-tax-planning"
+                  className="text-gray-400 hover:text-[var(--color-gold)] transition-colors text-sm"
+                >
+                  Business Tax Planning
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/creator-tax-cpa"
+                  className="text-gray-400 hover:text-[var(--color-gold)] transition-colors text-sm"
+                >
+                  For Creators
                 </Link>
               </li>
               <li>
@@ -203,6 +294,12 @@ export default function Footer() {
                   </svg>
                   {FOOTER_CONFIG.email}
                 </a>
+              </li>
+              <li>
+                <OfficeAddress
+                  align="right"
+                  linkClassName="text-gray-400 hover:text-[var(--color-gold)] transition-colors"
+                />
               </li>
             </ul>
             {/* Social Links */}

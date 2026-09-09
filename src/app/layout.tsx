@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Navbar, Footer } from "@/components";
+import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/site";
 
 const GTM_ID = "GTM-T5LTVRHC";
 
@@ -46,30 +47,23 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Ben Nader, CPA" }],
   creator: "Nader Accountancy",
-  metadataBase: new URL("https://naderaccountancy.com"),
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://naderaccountancy.com",
+    url: SITE_URL,
     siteName: "Nader Accountancy",
     title: "Tax Planning & Advisory for Self-Employed & Business Owners | Nader Accountancy",
     description:
       "Tax planning and compliance for high-income self-employed professionals and business owners who don't want surprise tax bills.",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Nader Accountancy - Tax Planning & Advisory",
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Tax Planning & Advisory for Self-Employed & Business Owners | Nader Accountancy",
     description:
       "Tax planning and compliance for high-income self-employed professionals and business owners who don't want surprise tax bills.",
-    images: ["/og-image.jpg"],
+    images: [DEFAULT_OG_IMAGE.url],
   },
   robots: {
     index: !MAINTENANCE_MODE,
@@ -99,7 +93,7 @@ export default function RootLayout({
         {/* Favicon */}
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
         {/* Theme color for mobile browsers */}
         <meta name="theme-color" content="#0f172a" />

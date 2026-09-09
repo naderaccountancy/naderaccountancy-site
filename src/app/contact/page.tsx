@@ -1,6 +1,13 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { CalendlyWidget } from "@/components";
+import {
+  CONTACT_EMAIL,
+  DEFAULT_OG_IMAGE,
+  DIRECTIONS_URL,
+  OFFICE_ADDRESS,
+  SITE_URL,
+} from "@/lib/site";
 
 /* ===========================================
    APPLICATION PAGE
@@ -9,21 +16,35 @@ import { CalendlyWidget } from "@/components";
    self-employed professionals & business owners
    =========================================== */
 
+const PAGE_TITLE = "Apply to Work With Nader Accountancy";
+const PAGE_DESCRIPTION =
+  "Apply to work with Nader Accountancy, a Torrance, CA CPA firm. Year-round tax planning, bookkeeping, and advisory for business owners and creators nationwide.";
+
 export const metadata: Metadata = {
-  title: "Apply to Work With Nader Accountancy",
-  description:
-    "Apply to work with Nader Accountancy. Year-round tax planning, compliance, bookkeeping, and advisory for self-employed professionals, creators, and business owners.",
+  // Absolute title so the layout template does not append the brand twice.
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    type: "website",
+    url: `${SITE_URL}/contact`,
+    siteName: "Nader Accountancy",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
+  },
   keywords: [
     "apply to work with CPA",
     "tax strategy session",
     "year-round tax planning",
     "creator CPA",
     "small business CPA",
+    "Torrance CPA",
   ],
 };
 
 const CONTACT_CONFIG = {
-  email: "ben@naderaccountancy.com",
+  email: CONTACT_EMAIL,
 };
 
 const goodFitItems = [
@@ -112,17 +133,43 @@ export default function ContactPage() {
           </div>
 
           {/* Direct Contact */}
-          <div className="mt-8 text-center">
-            <p className="text-gray-600 mb-2 text-sm">Prefer email?</p>
-            <a
-              href={`mailto:${CONTACT_CONFIG.email}`}
-              className="inline-flex items-center gap-2 text-[var(--color-gold-dark)] hover:text-[var(--color-gold)] transition-colors font-medium"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
-              {CONTACT_CONFIG.email}
-            </a>
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6 text-center">
+            <div>
+              <p className="text-gray-600 mb-2 text-sm">Prefer email?</p>
+              <a
+                href={`mailto:${CONTACT_CONFIG.email}`}
+                className="inline-flex items-center gap-2 text-[var(--color-gold-dark)] hover:text-[var(--color-gold)] transition-colors font-medium"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                {CONTACT_CONFIG.email}
+              </a>
+            </div>
+            <div>
+              <p className="text-gray-600 mb-2 text-sm">Office</p>
+              <address className="not-italic text-[var(--color-navy-deep)] font-medium leading-relaxed">
+                {OFFICE_ADDRESS.streetAddress}
+                <br />
+                {OFFICE_ADDRESS.addressLocality}, {OFFICE_ADDRESS.addressRegion}{" "}
+                {OFFICE_ADDRESS.postalCode}
+              </address>
+              <a
+                href={DIRECTIONS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center gap-1.5 text-sm text-[var(--color-gold-dark)] hover:text-[var(--color-gold)] transition-colors font-medium"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                Get directions
+              </a>
+              <p className="mt-2 text-xs text-gray-500">
+                Remote clients welcome across the United States.
+              </p>
+            </div>
           </div>
         </div>
       </section>

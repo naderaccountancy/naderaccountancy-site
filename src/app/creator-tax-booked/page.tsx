@@ -5,6 +5,17 @@ export const metadata: Metadata = {
   title: "Creator Tax Consultation Booked",
   description:
     "Your creator tax consultation with Nader Accountancy has been booked.",
+  // Post-booking confirmation page: keep it out of search results but let
+  // crawlers follow links back to the site. Not listed in the sitemap, and
+  // deliberately not blocked in robots.txt so this directive can be read.
+  robots: {
+    index: false,
+    follow: true,
+    googleBot: {
+      index: false,
+      follow: true,
+    },
+  },
 };
 
 export default function CreatorTaxBookedPage() {

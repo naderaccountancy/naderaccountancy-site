@@ -6,6 +6,15 @@ export const metadata: Metadata = {
   },
   description:
     "Learn how Nader Accountancy collects, uses, and protects information submitted through its website, assessments, and scheduling tools.",
+  alternates: { canonical: "/privacy" },
+  openGraph: {
+    type: "website",
+    url: "/privacy",
+    siteName: "Nader Accountancy",
+    title: "Privacy Policy | Nader Accountancy",
+    description:
+      "Learn how Nader Accountancy collects, uses, and protects information submitted through its website, assessments, and scheduling tools.",
+  },
 };
 
 const sectionHeadingClasses =

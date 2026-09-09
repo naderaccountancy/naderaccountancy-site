@@ -104,6 +104,12 @@ export default function Navbar() {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-5">
             <Link
+              href="/business-tax-planning"
+              className="text-gray-300 hover:text-[var(--color-gold)] transition-colors text-sm font-medium"
+            >
+              Business Tax Planning
+            </Link>
+            <Link
               href="/creator-tax-cpa"
               className="text-gray-300 hover:text-[var(--color-gold)] transition-colors text-sm font-medium"
             >
@@ -167,10 +173,17 @@ export default function Navbar() {
         {/* Mobile Navigation */}
         <div
           className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
-            isOpen ? "max-h-80 pb-4" : "max-h-0"
+            isOpen ? "max-h-[28rem] pb-4" : "max-h-0"
           }`}
         >
           <div className="flex flex-col space-y-3 pt-2">
+            <Link
+              href="/business-tax-planning"
+              onClick={() => setIsOpen(false)}
+              className="text-gray-200 hover:text-[var(--color-gold)] transition-colors text-base font-medium text-center py-3 rounded-lg bg-white/5"
+            >
+              Business Tax Planning
+            </Link>
             <Link
               href="/creator-tax-cpa"
               onClick={() => setIsOpen(false)}

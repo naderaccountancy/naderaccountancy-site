@@ -1,21 +1,28 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import {
+  buildAccountingServiceJsonLd,
+  CALENDLY_URLS,
+  DEFAULT_OG_IMAGE,
+  SITE_URL,
+} from "@/lib/site";
 
 /* ===========================================
    HOMEPAGE  /
 
    Main marketing page for Nader Accountancy.
-   Targets high-income self-employed professionals
-   and business owners. The creator funnel lives at
-   /creator-tax-cpa and is not changed by this page.
+   Targets business owners and content creators
+   looking for a Torrance-based CPA who also works
+   remotely across the US. The creator funnel lives
+   at /creator-tax-cpa; the business owner funnel
+   lives at /business-tax-planning.
    =========================================== */
 
-const PAGE_TITLE =
-  "Tax CPA for Self-Employed and Business Owners | Nader Accountancy";
+const PAGE_TITLE = "Torrance CPA for Business Owners | Nader Accountancy";
 const PAGE_DESCRIPTION =
-  "Year-round tax planning, bookkeeping, and advisory for high-income self-employed professionals, creators, and business owners. Real CPA, real planning, no surprises.";
-const CALENDLY_URL = "https://calendly.com/ben-naderaccountancy/new-meeting";
+  "Torrance CPA Ben Nader offers year-round tax planning, bookkeeping, and coordinated business and personal tax prep for business owners and creators. Remote clients welcome.";
+const CALENDLY_URL = CALENDLY_URLS.general;
 
 export const metadata: Metadata = {
   title: {
@@ -25,24 +32,17 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    url: "https://naderaccountancy.com",
+    url: SITE_URL,
     siteName: "Nader Accountancy",
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Nader Accountancy, Tax Planning and Advisory.",
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    images: ["/og-image.jpg"],
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
@@ -237,8 +237,8 @@ const faqs: ReadonlyArray<{ q: string; a: string }> = [
     a: "No. I build compliant, proactive tax systems and identify planning opportunities where they legally exist. Results depend on your specific situation.",
   },
   {
-    q: "Are you fully remote?",
-    a: "Yes. I work with clients across the US through video meetings, a secure portal, and direct CPA access.",
+    q: "Where are you located, and do I need to be local?",
+    a: "Nader Accountancy is based at 2800 Skypark Drive in Torrance, California. Most clients work with me remotely through video meetings, a secure portal, and direct CPA access, and I accept clients across the United States.",
   },
   {
     q: "How fast do you respond to clients?",
@@ -251,25 +251,7 @@ const faqs: ReadonlyArray<{ q: string; a: string }> = [
    =========================================== */
 
 const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Nader Accountancy",
-  url: "https://naderaccountancy.com",
-  image: "https://naderaccountancy.com/images/ben-headshot-v2.jpg",
-  description: PAGE_DESCRIPTION,
-  founder: {
-    "@type": "Person",
-    name: "Ben Nader",
-    jobTitle: "Certified Public Accountant",
-    sameAs: [
-      "https://www.youtube.com/@NaderAccountancy",
-      "https://www.instagram.com/naderaccountancy/",
-    ],
-  },
-  areaServed: {
-    "@type": "Country",
-    name: "United States",
-  },
+  ...buildAccountingServiceJsonLd(PAGE_DESCRIPTION),
   potentialAction: {
     "@type": "ReserveAction",
     name: "Book a free consult",
@@ -310,17 +292,22 @@ export default function Home() {
               </p>
 
               <h1 className="animate-fade-in-up opacity-0 animation-delay-100 text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-white leading-tight mb-6">
-                A CPA Built for High-Income{" "}
+                Tax Planning for{" "}
                 <span className="text-gradient-gold">
-                  Self-Employed Professionals and Business Owners
+                  Business Owners and Content Creators
                 </span>
               </h1>
 
-              <p className="animate-fade-in-up opacity-0 animation-delay-200 text-base sm:text-lg lg:text-xl text-gray-300 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                Stop guessing what you owe, scrambling at tax time, or wondering
-                if your entity is set up right. Work with a CPA who runs a real
-                year-round tax system, so you know what to pay, when to pay it,
-                and how to plan ahead.
+              <p className="animate-fade-in-up opacity-0 animation-delay-200 text-base sm:text-lg lg:text-xl text-gray-300 mb-5 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                Ben Nader is a Torrance-based CPA offering year-round tax
+                planning, bookkeeping, and coordinated business and personal
+                tax preparation. Stop guessing what you owe, scrambling at tax
+                time, or wondering if your entity is set up right.
+              </p>
+
+              <p className="animate-fade-in-up opacity-0 animation-delay-200 text-sm sm:text-base text-gray-400 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                Based in Torrance, California, and working remotely with
+                business owners and creators across the United States.
               </p>
 
               <div className="animate-fade-in-up opacity-0 animation-delay-300 flex flex-col items-center lg:items-start gap-3">
@@ -512,6 +499,15 @@ export default function Home() {
                 >
                   Book a Free Consult
                 </Link>
+                <p className="mt-4 text-center text-sm text-gray-600">
+                  <Link
+                    href="/business-tax-planning"
+                    data-gtm="home-pricing-advisory-learn-more"
+                    className="font-semibold text-[var(--color-navy-deep)] underline decoration-[var(--color-gold)] decoration-2 underline-offset-4 hover:text-[var(--color-gold-dark)] transition-colors"
+                  >
+                    See how business tax planning works
+                  </Link>
+                </p>
               </div>
             </div>
           </div>
@@ -713,15 +709,28 @@ export default function Home() {
             ))}
           </div>
 
-          <p className="mt-10 text-center text-sm sm:text-base text-gray-600">
-            Creator?{" "}
-            <Link
-              href="/creator-tax-cpa"
-              className="font-semibold text-[var(--color-navy-deep)] underline decoration-[var(--color-gold)] decoration-2 underline-offset-4 hover:text-[var(--color-gold-dark)] transition-colors"
-            >
-              I have a dedicated page for you. See creator services.
-            </Link>
-          </p>
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-8 text-center text-sm sm:text-base text-gray-600">
+            <p>
+              Business owner?{" "}
+              <Link
+                href="/business-tax-planning"
+                data-gtm="home-clients-business-link"
+                className="font-semibold text-[var(--color-navy-deep)] underline decoration-[var(--color-gold)] decoration-2 underline-offset-4 hover:text-[var(--color-gold-dark)] transition-colors"
+              >
+                See business tax planning services.
+              </Link>
+            </p>
+            <p>
+              Creator?{" "}
+              <Link
+                href="/creator-tax-cpa"
+                data-gtm="home-clients-creator-link"
+                className="font-semibold text-[var(--color-navy-deep)] underline decoration-[var(--color-gold)] decoration-2 underline-offset-4 hover:text-[var(--color-gold-dark)] transition-colors"
+              >
+                See creator tax services.
+              </Link>
+            </p>
+          </div>
         </div>
       </section>
 
@@ -805,10 +814,10 @@ export default function Home() {
               </h2>
               <p className="text-base sm:text-lg text-gray-700 leading-relaxed mb-4">
                 I&apos;m a licensed CPA with a Master&apos;s in Taxation. I run
-                Nader Accountancy out of California and work with self-employed
-                professionals, business owners, and creators across the country
-                who want a real tax system, not just a return filed at the last
-                minute.
+                Nader Accountancy from Torrance, California, and work with
+                business owners, self-employed professionals, and creators
+                across the country who want a real tax system, not just a
+                return filed at the last minute.
               </p>
               <p className="text-base sm:text-lg text-gray-700 leading-relaxed mb-8">
                 The goal is simple: build a year-round plan so you know what you

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CreatorTaxFAQ, CreatorCalendlyEmbed } from "@/components";
+import { CALENDLY_URLS, SITE_URL } from "@/lib/site";
 
 /* ===========================================
    CREATOR LANDING PAGE  /creator-tax-cpa
@@ -13,22 +14,21 @@ import { CreatorTaxFAQ, CreatorCalendlyEmbed } from "@/components";
    widget.
    =========================================== */
 
-const CALENDLY_URL =
-  "https://calendly.com/ben-naderaccountancy/tax-planning-advisory-call-clone";
+const CALENDLY_URL = CALENDLY_URLS.creator;
 
-const PAGE_TITLE =
-  "Creator Tax CPA | Tax Help for Content Creators & Influencers | Nader Accountancy";
+const PAGE_TITLE = "Content Creator CPA & Tax Planning | Nader Accountancy";
 const PAGE_DESCRIPTION =
-  "A licensed CPA who answers the same day and writes off only what holds up under audit. Tax planning, bookkeeping, and S-corp strategy for creators. Direct access to Ben Nader, CPA. 150K+ creators follow @NaderAccountancy.";
+  "CPA tax planning, bookkeeping, quarterly estimates, and S-corp guidance for content creators and influencers. Direct access to Ben Nader, CPA. Book a free 30-minute call.";
 const OG_IMAGE = "/images/ben-headshot-v2.jpg";
 
 export const metadata: Metadata = {
-  title: PAGE_TITLE,
+  // Absolute title so the layout template does not append the brand a second time.
+  title: { absolute: PAGE_TITLE },
   description: PAGE_DESCRIPTION,
   alternates: { canonical: "/creator-tax-cpa" },
   openGraph: {
     type: "website",
-    url: "https://naderaccountancy.com/creator-tax-cpa",
+    url: `${SITE_URL}/creator-tax-cpa`,
     siteName: "Nader Accountancy",
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
@@ -408,8 +408,10 @@ export default function CreatorTaxCpaLanding() {
               </p>
 
               <h1 className="animate-fade-in-up opacity-0 animation-delay-100 text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-white leading-tight mb-6">
-                A CPA Who Actually{" "}
-                <span className="text-gradient-gold">Gets Creator Income.</span>
+                The CPA for{" "}
+                <span className="text-gradient-gold">
+                  Content Creators and Influencers.
+                </span>
               </h1>
 
               <p className="animate-fade-in-up opacity-0 animation-delay-200 text-base sm:text-lg lg:text-xl text-gray-300 mb-6 leading-relaxed max-w-2xl mx-auto">
@@ -445,7 +447,7 @@ export default function CreatorTaxCpaLanding() {
                   </svg>
                 </a>
                 <p className="text-xs sm:text-sm text-gray-400 max-w-md mx-auto">
-                  10 minutes. I will review your current setup, flag what is
+                  30 minutes. I will review your current setup, flag what is
                   costing you money, and tell you what I would do. No prep
                   needed. No pressure.
                 </p>
@@ -882,7 +884,7 @@ export default function CreatorTaxCpaLanding() {
               the same. Book a free call. We will figure out if we are a fit.
             </p>
             <p className="mt-3 text-xs sm:text-sm text-gray-500 leading-relaxed">
-              10 minutes. No sales pressure. You will leave the call with a
+              30 minutes. No sales pressure. You will leave the call with a
               clearer picture of where you stand, even if we do not work
               together.
             </p>
