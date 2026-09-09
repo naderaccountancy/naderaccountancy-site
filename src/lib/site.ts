@@ -42,13 +42,27 @@ export const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destinatio
   OFFICE_ADDRESS_LINE
 )}`;
 
+/** Verified public profiles for the business. */
 export const SOCIAL_PROFILES = {
   youtube: "https://www.youtube.com/@NaderAccountancy",
   instagram: "https://www.instagram.com/naderaccountancy/",
   tiktok: "https://www.tiktok.com/@naderaccountancy",
+  linkedin: "https://www.linkedin.com/company/naderaccountancy-pc/",
 } as const;
 
-export const SOCIAL_PROFILE_URLS: ReadonlyArray<string> = Object.values(SOCIAL_PROFILES);
+/** All business profiles, used for the AccountingService sameAs array. */
+export const BUSINESS_SOCIAL_URLS: ReadonlyArray<string> = Object.values(SOCIAL_PROFILES);
+
+/**
+ * Profiles referenced from the founder Person entity. The @NaderAccountancy
+ * channels are where Ben publishes personally; the company LinkedIn page is a
+ * business entity and is intentionally excluded here.
+ */
+export const FOUNDER_SOCIAL_URLS: ReadonlyArray<string> = [
+  SOCIAL_PROFILES.youtube,
+  SOCIAL_PROFILES.instagram,
+  SOCIAL_PROFILES.tiktok,
+];
 
 /** Stable identifier for the business entity in JSON-LD. */
 export const BUSINESS_ID = `${SITE_URL}/#business`;
@@ -101,9 +115,9 @@ export function buildAccountingServiceJsonLd(description: string) {
       name: "Ben Nader",
       jobTitle: "Certified Public Accountant",
       worksFor: { "@id": BUSINESS_ID },
-      sameAs: SOCIAL_PROFILE_URLS,
+      sameAs: FOUNDER_SOCIAL_URLS,
     },
-    sameAs: SOCIAL_PROFILE_URLS,
+    sameAs: BUSINESS_SOCIAL_URLS,
     knowsAbout: [
       "Tax planning",
       "Bookkeeping",

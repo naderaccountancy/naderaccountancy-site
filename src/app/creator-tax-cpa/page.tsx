@@ -186,7 +186,7 @@ const services: ReadonlyArray<{
   },
   {
     title: "Direct CPA Support",
-    body: "Direct access to your CPA. Same-day response, every business day.",
+    body: "Direct access to Ben Nader, CPA, for tax questions throughout the year.",
     icon: (
       <ServiceIcon path="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.9 9.9 0 01-4.255-.949L3 20l1.395-3.72A7.454 7.454 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
     ),
@@ -200,7 +200,7 @@ const creatorPlanFeatures: ReadonlyArray<string> = [
   "A plan for those quarterly IRS payments, so you never miss one",
   "An honest answer on whether your business setup is right for you",
   "Year-end moves to lower your tax bill",
-  "Direct CPA access, with response times you can count on",
+  "Direct CPA access for tax questions throughout the year",
 ];
 
 const sCorpPlanFeatures: ReadonlyArray<string> = [
@@ -255,9 +255,9 @@ const faqItems: ReadonlyArray<{ question: string; answer: string }> = [
       "No. I work with creators across all 50 states. Tax is federal first, and state tax is something I handle wherever you live. Multi-state issues from brand deals or travel are part of what I plan around.",
   },
   {
-    question: "How fast do you actually respond?",
+    question: "Who do I actually work with?",
     answer:
-      "Direct access with same-business-day responses before 6pm PT. Within 2 hours during business hours for IRS notices or anything time sensitive. I will not ghost you for a week. This is in writing because I mean it.",
+      "You work directly with me for ongoing tax questions. If you receive an IRS or state tax notice, contact me promptly so we can review any response deadlines.",
   },
   {
     question: "What if I already have an LLC or S-corp set up wrong?",
@@ -272,13 +272,13 @@ const faqItems: ReadonlyArray<{ question: string; answer: string }> = [
   {
     question: "What happens if I get audited?",
     answer:
-      "I represent you. Audit response is included in the Creator + S-Corp tier and available as a flat fee add-on at the Creator tier. Because of how I prepare returns, audits are rare among my clients, and when they happen, they resolve quickly.",
+      "If you receive an IRS or state tax notice, contact me promptly so we can review the notice and its deadlines. Any audit representation will depend on the scope of our engagement.",
   },
   {
     question:
       "I am currently with another creator accounting firm. Is switching easy?",
     answer:
-      "Yes. I review your last return at no cost during our intro call. If we move forward, I handle the transition in your first 30 days. You do not need to contact your current firm to let them know, I take care of that side too.",
+      "Yes. We will discuss your current setup and what you need from a CPA during the introductory call. If we decide to work together, we will confirm the scope of the transition and the records needed.",
   },
 ];
 
@@ -812,10 +812,10 @@ export default function CreatorTaxCpaLanding() {
           <p className="mt-6 text-base sm:text-lg text-gray-300 leading-relaxed max-w-[700px] mx-auto">
             If you are with another firm and the response times have slowed, the
             bookkeeping feels off, or the advice is making you nervous,
-            switching is straightforward. I review your last return at no cost
-            on the intro call. If we move forward, I transition everything in
-            your first 30 days, including reaching out to your current firm so
-            you do not have to.
+            switching is straightforward. We&apos;ll discuss your current setup
+            and what you need from a CPA during the introductory call. If we
+            decide to work together, we&apos;ll confirm the scope of the
+            transition and the records needed.
           </p>
 
           <div className="mt-8 sm:mt-10 flex justify-center">

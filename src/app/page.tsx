@@ -241,8 +241,8 @@ const faqs: ReadonlyArray<{ q: string; a: string }> = [
     a: "Nader Accountancy is based at 2800 Skypark Drive in Torrance, California. Most clients work with me remotely through video meetings, a secure portal, and direct CPA access, and I accept clients across the United States.",
   },
   {
-    q: "How fast do you respond to clients?",
-    a: "Monthly advisory clients get direct access to their CPA with defined response times. You will not be ghosted between January and March.",
+    q: "Who do I work with as a client?",
+    a: "Monthly advisory clients work directly with me for tax questions and planning throughout the year.",
   },
 ];
 

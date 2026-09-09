@@ -37,14 +37,18 @@ export default function CalendlyWidget({
   const themedUrl = withCalendlyTheme(url);
 
   useEffect(() => {
+    // Capture the node once so the cleanup below clears the same element
+    // this effect initialized, even if the ref changes before unmount.
+    const container = containerRef.current;
+
     const initWidget = () => {
-      if (!window.Calendly || !containerRef.current) return;
+      if (!window.Calendly || !container) return;
 
       // Calendly expects the container to be empty before initializing
-      containerRef.current.innerHTML = "";
+      container.innerHTML = "";
       window.Calendly.initInlineWidget({
         url: themedUrl,
-        parentElement: containerRef.current,
+        parentElement: container,
         // Let Calendly grow the iframe to fit its content (date -> time
         // list -> form), so the widget never scrolls internally.
         resize: true,
@@ -72,8 +76,8 @@ export default function CalendlyWidget({
 
     // Refresh widget when component is unmounted to avoid duplicates
     return () => {
-      if (containerRef.current) {
-        containerRef.current.innerHTML = "";
+      if (container) {
+        container.innerHTML = "";
       }
     };
   }, [themedUrl]);
