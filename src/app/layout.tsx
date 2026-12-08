@@ -6,6 +6,7 @@ import { Navbar, Footer } from "@/components";
 import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/site";
 
 const GTM_ID = "GTM-T5LTVRHC";
+const REB2B_KEY = "GNLKQHMV336Q";
 
 // ⚠️ MAINTENANCE MODE - Set to true to hide the site
 const MAINTENANCE_MODE = false;
@@ -119,6 +120,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>
+
+        {/* RB2B visitor identification */}
+        <Script id="reb2b-script" strategy="afterInteractive">
+          {`!function(key) {if (window.reb2b) return;window.reb2b = {loaded: true};var s = document.createElement("script");s.async = true;s.src = "https://ddwl4m2hdecbv.cloudfront.net/b/" + key + "/" + key + ".js.gz";document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.getElementsByTagName("script")[0]);}("${REB2B_KEY}");`}
+        </Script>
 
         {MAINTENANCE_MODE ? (
           /* ========== MAINTENANCE MODE PAGE ========== */
