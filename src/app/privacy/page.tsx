@@ -35,7 +35,7 @@ export default function PrivacyPage() {
             Privacy Policy
           </h1>
           <p className="mt-4 text-sm font-medium text-gray-500">
-            Effective Date: August 2, 2026
+            Effective Date: December 8, 2026
           </p>
         </header>
 
@@ -114,8 +114,9 @@ export default function PrivacyPage() {
               We may disclose information to or have it processed by service
               providers that support our website and business. These providers
               may include ScoreApp for assessments, Calendly for appointment
-              scheduling, website hosting services, email providers, and Google
-              analytics or advertising tools. They may process information
+              scheduling, website hosting services, email providers, Google
+              analytics or advertising tools, and RB2B for visitor
+              identification. They may process information
               under their own terms and privacy policies and are permitted to
               use it as allowed by their agreements with us and applicable law.
             </p>
@@ -146,10 +147,34 @@ export default function PrivacyPage() {
             <h2 className={sectionHeadingClasses}>Cookies and Analytics</h2>
             <p className={paragraphClasses}>
               We and our service providers may use cookies and similar
-              technologies for essential website functions, analytics, and
-              advertising measurement. These technologies can help remember
-              settings, understand how visitors use the site, and measure the
-              effectiveness of campaigns.
+              technologies for essential website functions, analytics, visitor
+              identification, and advertising measurement. These technologies
+              can help remember settings, understand how visitors use the site,
+              and measure the effectiveness of campaigns.
+            </p>
+            <p className={paragraphClasses}>
+              When you visit or log in to our website, cookies and similar
+              technologies may be used by our online data partners or vendors
+              to associate these activities with other personal information
+              they or others have about you, including by association with
+              your email. We (or service providers on our behalf) may then send
+              communications and marketing to these email addresses. You may
+              opt out of receiving this advertising by visiting{" "}
+              <a
+                href="https://app.retention.com/optout"
+                className="font-semibold text-[var(--color-gold-dark)] underline decoration-[var(--color-gold)]/50 underline-offset-4 transition-colors hover:text-[var(--color-navy-deep)]"
+              >
+                https://app.retention.com/optout
+              </a>
+              . You also have the option to opt out of the collection of your
+              personal data in compliance with GDPR by visiting{" "}
+              <a
+                href="https://www.rb2b.com/rb2b-gdpr-opt-out"
+                className="font-semibold text-[var(--color-gold-dark)] underline decoration-[var(--color-gold)]/50 underline-offset-4 transition-colors hover:text-[var(--color-navy-deep)]"
+              >
+                https://www.rb2b.com/rb2b-gdpr-opt-out
+              </a>
+              .
             </p>
             <p className={paragraphClasses}>
               You can manage or block cookies through your browser settings.
@@ -191,6 +216,25 @@ export default function PrivacyPage() {
               . We may need to verify your identity before completing a
               request. The rights available to you and any exceptions depend on
               your location and applicable law.
+            </p>
+            <p className={paragraphClasses}>
+              To opt out of advertising based on website visits, visit{" "}
+              <a
+                href="https://app.retention.com/optout"
+                className="font-semibold text-[var(--color-gold-dark)] underline decoration-[var(--color-gold)]/50 underline-offset-4 transition-colors hover:text-[var(--color-navy-deep)]"
+              >
+                https://app.retention.com/optout
+              </a>
+              . If you are in the European Economic Area, the United Kingdom,
+              or Switzerland, you can opt out of personal-data collection for
+              visitor identification at{" "}
+              <a
+                href="https://www.rb2b.com/rb2b-gdpr-opt-out"
+                className="font-semibold text-[var(--color-gold-dark)] underline decoration-[var(--color-gold)]/50 underline-offset-4 transition-colors hover:text-[var(--color-navy-deep)]"
+              >
+                https://www.rb2b.com/rb2b-gdpr-opt-out
+              </a>
+              .
             </p>
           </section>
 

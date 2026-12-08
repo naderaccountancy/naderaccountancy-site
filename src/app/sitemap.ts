@@ -47,7 +47,7 @@ const PAGES: ReadonlyArray<SitemapEntry> = [
   },
   {
     path: "/privacy",
-    lastModified: "2026-08-02",
+    lastModified: "2026-12-08",
     changeFrequency: "yearly",
     priority: 0.3,
   },
