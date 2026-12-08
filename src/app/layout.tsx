@@ -98,6 +98,11 @@ export default function RootLayout({
 
         {/* Theme color for mobile browsers */}
         <meta name="theme-color" content="#0f172a" />
+
+        {/* RB2B visitor identification. beforeInteractive injects this into the document head. */}
+        <Script id="reb2b-script" strategy="beforeInteractive">
+          {`!function(key) {if (window.reb2b) return;window.reb2b = {loaded: true};var s = document.createElement("script");s.async = true;s.src = "https://ddwl4m2hdecbv.cloudfront.net/b/" + key + "/" + key + ".js.gz";document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.getElementsByTagName("script")[0]);}("${REB2B_KEY}");`}
+        </Script>
       </head>
       <body className={`${plusJakartaSans.variable} font-sans antialiased`}>
         {/* Google Tag Manager (App Router pattern: inline Script as a direct child of body) */}
@@ -120,11 +125,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>
-
-        {/* RB2B visitor identification */}
-        <Script id="reb2b-script" strategy="afterInteractive">
-          {`!function(key) {if (window.reb2b) return;window.reb2b = {loaded: true};var s = document.createElement("script");s.async = true;s.src = "https://ddwl4m2hdecbv.cloudfront.net/b/" + key + "/" + key + ".js.gz";document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.getElementsByTagName("script")[0]);}("${REB2B_KEY}");`}
-        </Script>
 
         {MAINTENANCE_MODE ? (
           /* ========== MAINTENANCE MODE PAGE ========== */
